@@ -8,7 +8,7 @@ typeset -U PATH path FPATH fpath
 export GPG_TTY=$(tty)
 
 # Fix SSH auth socket for tmux
-if [ -n "$SSH_AUTH_SOCK" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/ssh_auth_sock" ]; then
+if [ -z "$REX_BLOCK" ] && [ -n "$SSH_AUTH_SOCK" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/ssh_auth_sock" ]; then
     rm -f "$HOME/.ssh/ssh_auth_sock"
     ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/ssh_auth_sock"
     export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"
